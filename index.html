@@ -1,234 +1,213 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mariam Chat</title>
-
-<style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #24213D, #494267);
-    color: #F1EAF8;
-    min-height: 100vh;
-    padding: 20px;
-}
-
-.container {
-    max-width: 850px;
-    margin: auto;
-}
-
-header {
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-header h1 {
-    color: #A99BCB;
-    font-size: 30px;
-}
-
-header p {
-    color: #ddd3ec;
-}
-
-.chat-box {
-    display: flex;
-    background: rgba(255,255,255,0.10);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 20px;
-    overflow: hidden;
-    min-height: 450px;
-    backdrop-filter: blur(12px);
-}
-
-.users {
-    width: 30%;
-    padding: 15px;
-    background: rgba(255,255,255,0.06);
-}
-
-.user {
-    padding: 12px;
-    margin: 10px 0;
-    background: rgba(169,155,203,0.15);
-    border-radius: 12px;
-    cursor: pointer;
-}
-
-.user:hover {
-    background: rgba(169,155,203,0.35);
-}
-
-.messages {
-    width: 70%;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-}
-
-#messageArea {
-    flex: 1;
-}
-
-.message {
-    padding: 12px;
-    margin: 12px 0;
-    border-radius: 15px;
-    max-width: 80%;
-}
-
-.received {
-    background: #494267;
-    margin-left: auto;
-}
-
-.sent {
-    background: #A99BCB;
-    color: #24213D;
-    margin-right: auto;
-}
-
-.send-box {
-    display: flex;
-    gap: 8px;
-    margin-top: 15px;
-}
-
-input {
-    flex: 1;
-    min-width: 0;
-    padding: 13px;
-    border: none;
-    border-radius: 12px;
-    outline: none;
-}
-
-button {
-    border: none;
-    background: #A99BCB;
-    color: #24213D;
-    padding: 12px 18px;
-    border-radius: 12px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-button:hover {
-    background: #F1EAF8;
-}
-
-@media(max-width: 550px) {
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mariam Chat</title>
+  <style>
+    * { box-sizing: border-box; }
     body {
-        padding: 10px;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      color: #F1EAF8;
+      min-height: 100vh;
+      padding: 16px;
     }
-
-    .chat-box {
-        min-height: 500px;
+    .box {
+      max-width: 600px;
+      margin: 20px auto;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 18px;
     }
-
-    .users {
-        width: 32%;
-        padding: 8px;
-    }
-
-    .messages {
-        width: 68%;
-        padding: 10px;
-    }
-
-    .user {
-        font-size: 13px;
-        padding: 8px 4px;
-    }
-
+    h2 { margin-top: 0; text-align: center; }
     input {
-        padding: 10px;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
     }
-
     button {
-        padding: 10px;
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      margin: 4px 2px;
     }
-}
-</style>
+    .btn-primary { background: #22c55e; color: #052e16; }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-logout { background: #ef4444; color: #fff; float: left; }
+    #messages {
+      height: 320px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+    .msg {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .msg-user {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 3px;
+    }
+    .send-row {
+      display: flex;
+      gap: 8px;
+    }
+    .send-row input { margin: 0; flex: 1; }
+    .error { color: #fca5a5; font-size: 14px; min-height: 20px; }
+    .hidden { display: none; }
+  </style>
 </head>
-
 <body>
 
-<div class="container">
-
-<header>
-    <h1>💜 Mariam Chat</h1>
-    <p>A little space to connect</p>
-</header>
-
-<div class="chat-box">
-
-    <div class="users">
-        <h3>Friends</h3>
-
-        <div class="user">👩 Sarah</div>
-        <div class="user">👩 Salma</div>
-        <div class="user">👩 Nour</div>
+  <!-- شاشة تسجيل الدخول / إنشاء حساب -->
+  <div id="auth-screen" class="box">
+    <h2>دخول Mariam Chat</h2>
+    <input type="email" id="email" placeholder="البريد الإلكتروني">
+    <input type="password" id="password" placeholder="كلمة المرور (6 أحرف أو أكثر)">
+    <div style="text-align: center;">
+      <button id="login-btn" class="btn-primary">تسجيل الدخول</button>
+      <button id="signup-btn" class="btn-secondary">إنشاء حساب جديد</button>
     </div>
+    <div id="auth-error" class="error"></div>
+  </div>
 
-    <div class="messages">
-
-        <h3>Chat Room 💬</h3>
-
-        <div id="messageArea">
-            <div class="message received">
-                Hello! 💜
-            </div>
-
-            <div class="message sent">
-                Hi! How are you?
-            </div>
-        </div>
-
-        <div class="send-box">
-            <input
-                type="text"
-                id="messageInput"
-                placeholder="اكتبي رسالتك..."
-            >
-
-            <button onclick="sendMessage()">إرسال</button>
-        </div>
-
+  <!-- شاشة الشات بعد تسجيل الدخول -->
+  <div id="chat-screen" class="box hidden">
+    <button id="logout-btn" class="btn-logout">خروج</button>
+    <h2>Mariam Chat</h2>
+    <div id="user-info" style="font-size: 13px; color: #cbd5e1;"></div>
+    <div id="messages"></div>
+    <div class="send-row">
+      <input type="text" id="msg-input" placeholder="اكتبي رسالتك هنا...">
+      <button id="send-btn" class="btn-primary">إرسال</button>
     </div>
+  </div>
 
-</div>
-</div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      query,
+      orderBy,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-<script>
-function sendMessage() {
+    const firebaseConfig = {
+      apiKey: "AIzaSyDpIt4EARG_gg0uVcSI02cxj-MEJJ0oVjM",
+      authDomain: "mariam-chat-85569.firebaseapp.com",
+      projectId: "mariam-chat-85569",
+      storageBucket: "mariam-chat-85569.firebasestorage.app",
+      messagingSenderId: "560183726213",
+      appId: "1:560183726213:web:ab8b929dd6a3c60c5d99ec"
+    };
 
-    let input = document.getElementById("messageInput");
-    let area = document.getElementById("messageArea");
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-    if (input.value.trim() === "") {
-        alert("اكتبي رسالة الأول 💜");
-        return;
+    const authScreen = document.getElementById("auth-screen");
+    const chatScreen = document.getElementById("chat-screen");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const authError = document.getElementById("auth-error");
+    const userInfo = document.getElementById("user-info");
+    const messagesBox = document.getElementById("messages");
+    const msgInput = document.getElementById("msg-input");
+
+    let unsubscribeMessages = null;
+
+    document.getElementById("login-btn").addEventListener("click", async () => {
+      authError.textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+      } catch (err) {
+        authError.textContent = "تعذر تسجيل الدخول: تأكدي من الإيميل وكلمة المرور.";
+      }
+    });
+
+    document.getElementById("signup-btn").addEventListener("click", async () => {
+      authError.textContent = "";
+      try {
+        await createUserWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+      } catch (err) {
+        authError.textContent = "تعذر إنشاء الحساب: استخدمي كلمة مرور 6 أحرف على الأقل.";
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    async function sendMessage() {
+      const text = msgInput.value.trim();
+      if (!text || !auth.currentUser) return;
+      msgInput.value = "";
+      await addDoc(collection(db, "messages"), {
+        text,
+        senderEmail: auth.currentUser.email,
+        senderId: auth.currentUser.uid,
+        createdAt: serverTimestamp()
+      });
     }
 
-    let message = document.createElement("div");
+    document.getElementById("send-btn").addEventListener("click", sendMessage);
+    msgInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
 
-    message.className = "message sent";
-    message.textContent = input.value;
+    onAuthStateChanged(auth, (user) => {
+      if (unsubscribeMessages) {
+        unsubscribeMessages();
+        unsubscribeMessages = null;
+      }
 
-    area.appendChild(message);
+      if (user) {
+        authScreen.classList.add("hidden");
+        chatScreen.classList.remove("hidden");
+        userInfo.textContent = "مسجلة الدخول باسم: " + user.email;
 
-    input.value = "";
-}
-</script>
-
+        const q = query(collection(db, "messages"), orderBy("createdAt", "asc"));
+        unsubscribeMessages = onSnapshot(q, (snapshot) => {
+          messagesBox.innerHTML = "";
+          snapshot.forEach((doc) => {
+            const data = doc.data();
+            const div = document.createElement("div");
+            div.className = "msg";
+            div.innerHTML = `<div class="msg-user">${data.senderEmail || "مستخدم"}</div><div>${data.text}</div>`;
+            messagesBox.appendChild(div);
+          });
+          messagesBox.scrollTop = messagesBox.scrollHeight;
+        });
+      } else {
+        chatScreen.classList.add("hidden");
+        authScreen.classList.remove("hidden");
+        messagesBox.innerHTML = "";
+      }
+    });
+  </script>
 </body>
 </html>
