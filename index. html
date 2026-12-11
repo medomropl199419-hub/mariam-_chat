@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariam Chat</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #24213D, #494267);
+    color: #F1EAF8;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #A99BCB;
+    font-size: 30px;
+}
+
+header p {
+    color: #ddd3ec;
+}
+
+.chat-box {
+    display: flex;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 450px;
+    backdrop-filter: blur(12px);
+}
+
+.users {
+    width: 30%;
+    padding: 15px;
+    background: rgba(255,255,255,0.06);
+}
+
+.user {
+    padding: 12px;
+    margin: 10px 0;
+    background: rgba(169,155,203,0.15);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.user:hover {
+    background: rgba(169,155,203,0.35);
+}
+
+.messages {
+    width: 70%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+#messageArea {
+    flex: 1;
+}
+
+.message {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 15px;
+    max-width: 80%;
+}
+
+.received {
+    background: #494267;
+    margin-left: auto;
+}
+
+.sent {
+    background: #A99BCB;
+    color: #24213D;
+    margin-right: auto;
+}
+
+.send-box {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    outline: none;
+}
+
+button {
+    border: none;
+    background: #A99BCB;
+    color: #24213D;
+    padding: 12px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #F1EAF8;
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 10px;
+    }
+
+    .chat-box {
+        min-height: 500px;
+    }
+
+    .users {
+        width: 32%;
+        padding: 8px;
+    }
+
+    .messages {
+        width: 68%;
+        padding: 10px;
+    }
+
+    .user {
+        font-size: 13px;
+        padding: 8px 4px;
+    }
+
+    input {
+        padding: 10px;
+    }
+
+    button {
+        padding: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>💜 Mariam Chat</h1>
+    <p>A little space to connect</p>
+</header>
+
+<div class="chat-box">
+
+    <div class="users">
+        <h3>Friends</h3>
+
+        <div class="user">👩 Sarah</div>
+        <div class="user">👩 Salma</div>
+        <div class="user">👩 Nour</div>
+    </div>
+
+    <div class="messages">
+
+        <h3>Chat Room 💬</h3>
+
+        <div id="messageArea">
+            <div class="message received">
+                Hello! 💜
+            </div>
+
+            <div class="message sent">
+                Hi! How are you?
+            </div>
+        </div>
+
+        <div class="send-box">
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="اكتبي رسالتك..."
+            >
+
+            <button onclick="sendMessage()">إرسال</button>
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+<script>
+function sendMessage() {
+
+    let input = document.getElementById("messageInput");
+    let area = document.getElementById("messageArea");
+
+    if (input.value.trim() === "") {
+        alert("اكتبي رسالة الأول 💜");
+        return;
+    }
+
+    let message = document.createElement("div");
+
+    message.className = "message sent";
+    message.textContent = input.value;
+
+    area.appendChild(message);
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
