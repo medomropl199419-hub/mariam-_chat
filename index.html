@@ -3,298 +3,298 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mariam Chat 💜</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariam Chat</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#eee8f4;color:#30283b}
+body{margin:0;font-family:Arial;background:#f5efff;color:#30243d}
 button,input{font:inherit}
-button{cursor:pointer}
-header{background:#70458a;color:white;padding:17px;display:flex;justify-content:space-between;align-items:center}
-header h2{margin:0}
-#logout{background:white;color:#70458a;border:0;padding:9px;border-radius:9px}
-.screen{max-width:900px;margin:auto;padding:15px}
-.card{background:white;border-radius:16px;padding:20px;box-shadow:0 3px 15px #0001}
-#auth{max-width:390px;margin:65px auto;text-align:center}
-h1{color:#70458a}
-input{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;margin:7px 0}
-.primary{background:#70458a;color:white;border:0;padding:12px;border-radius:9px;width:100%;margin-top:10px}
-.link{background:none;border:0;color:#70458a;margin-top:15px}
-#app{display:none}
-.layout{display:grid;grid-template-columns:280px 1fr;gap:12px}
-.panel{background:white;border-radius:14px;padding:14px;min-width:0}
-.person{padding:12px;background:#f2ebf7;border-radius:9px;margin:8px 0;cursor:pointer;overflow-wrap:anywhere}
-.person:hover{background:#e5d6ef}
-#messages{height:350px;overflow-y:auto;background:#faf8fc;padding:12px;border-radius:10px;margin:12px 0;display:flex;flex-direction:column;gap:8px}
-.bubble{padding:11px 14px;border-radius:14px;background:#eadff1;max-width:85%;overflow-wrap:anywhere;align-self:flex-start}
-.mine{background:#70458a;color:white;align-self:flex-end}
-#sendArea{display:flex;gap:7px}
-#sendArea input{margin:0;min-width:0}
-#sendArea button{background:#70458a;color:white;border:0;border-radius:9px;padding:10px}
-#status,#appStatus{font-size:13px;color:#b33;margin-top:10px}
-@media(max-width:600px){.layout{grid-template-columns:1fr}#messages{height:300px}}
+button{border:0;border-radius:12px;padding:12px;background:#8655b8;color:white;cursor:pointer}
+input{width:100%;padding:13px;border:1px solid #dfd0ef;border-radius:12px;margin:7px 0;background:white}
+.card{background:white;border-radius:18px;padding:18px;margin:14px auto;max-width:500px;box-shadow:0 5px 20px #40206012}
+h2,h3{color:#75439e}
+small,.muted{color:#887a94}
+.hidden{display:none!important}
+#app{max-width:900px;margin:auto;padding:12px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.contact{padding:14px;border-bottom:1px solid #eee;cursor:pointer}
+.contact:hover{background:#f8f2ff}
+#messages{height:55vh;overflow:auto;padding:12px;background:#faf7ff;border-radius:15px}
+.msg{padding:11px 14px;border-radius:15px;margin:8px 0;max-width:80%;background:#eee5f7;width:fit-content}
+.msg.mine{background:#8655b8;color:white;margin-right:auto}
+.send{display:flex;gap:8px;align-items:center}
+.send input{flex:1}
+#recaptcha-container{margin:10px 0}
 </style>
 </head>
 <body>
-
-<div id="auth" class="card">
-<h1>💜 Mariam Chat</h1>
-<p>أهلاً بيك في عالم المحادثات</p>
-<div id="registerFields">
-<input id="displayName" placeholder="اسمك">
-<input id="username" placeholder="اسم المستخدم بالإنجليزية">
-</div>
-<input id="email" type="email" placeholder="البريد الإلكتروني">
-<input id="password" type="password" placeholder="كلمة المرور">
-<button class="primary" id="authBtn">إنشاء حساب</button>
-<button class="link" id="switchBtn">عندي حساب؟ تسجيل الدخول</button>
-<div id="status"></div>
-</div>
-
-<div id="app">
-<header>
+<div id="authScreen" class="card">
 <h2>💜 Mariam Chat</h2>
-<button id="logout">خروج</button>
-</header>
-
-<div class="screen">
-<p id="welcome"></p>
-<div class="layout">
-<div class="panel">
-<h3>🔍 البحث عن الأشخاص</h3>
-<input id="search" placeholder="اسم المستخدم">
-<button class="primary" id="searchBtn">بحث</button>
-<div id="results"></div>
+<p class="muted">تواصلي مع أصحابك بسهولة</p>
+<div id="registerBox">
+<h3>إنشاء حساب</h3>
+<input id="regName" placeholder="اسمك">
+<input id="regUser" placeholder="اسم المستخدم بدون مسافات">
+<input id="regEmail" type="email" placeholder="البريد الإلكتروني">
+<input id="regPass" type="password" placeholder="كلمة المرور">
+<button onclick="register()">إنشاء حساب</button>
+</div>
 <hr>
-<h3>💬 محادثاتي</h3>
-<div id="contacts"></div>
+<div>
+<h3>تسجيل الدخول</h3>
+<input id="loginEmail" type="email" placeholder="البريد الإلكتروني">
+<input id="loginPass" type="password" placeholder="كلمة المرور">
+<button onclick="login()">دخول</button>
+</div>
+<p id="authStatus"></p>
 </div>
 
-<div class="panel">
-<h3 id="chatTitle">اختاري شخصًا لبدء المحادثة</h3>
-<div id="messages">
-<p style="text-align:center">أهلاً بك في Mariam Chat 💜</p>
+<div id="app" class="hidden">
+<div class="top">
+<h2>💜 Mariam Chat</h2>
+<button onclick="logout()">خروج</button>
 </div>
-<div id="sendArea">
-<input id="messageText" placeholder="اكتبي رسالتك..." disabled>
-<button id="sendBtn" disabled>إرسال</button>
+
+<div id="homeScreen">
+<div class="card">
+<h3>أهلاً بيكي <span id="myName"></span> 💗</h3>
+<p class="muted">قائمة محادثاتك</p>
+<button onclick="showPhone()">📱 ربط رقم الموبايل</button>
+</div>
+
+<div id="phoneBox" class="card hidden">
+<h3>تأكيد رقم الموبايل</h3>
+<input id="phoneNumber" placeholder="+201xxxxxxxxx">
+<div id="recaptcha-container"></div>
+<button onclick="sendPhoneCode()">إرسال كود SMS</button>
+<div id="codeBox" class="hidden">
+<input id="smsCode" placeholder="اكتبي كود التأكيد">
+<button onclick="verifyPhoneCode()">تأكيد الرقم</button>
+</div>
+<p id="phoneStatus"></p>
+</div>
+
+<div class="card">
+<h3>بدء محادثة جديدة</h3>
+<input id="searchUser" placeholder="ابحثي باسم المستخدم">
+<button onclick="searchContact()">بحث</button>
+<div id="searchResult"></div>
+</div>
+
+<div class="card">
+<h3>المحادثات</h3>
+<div id="contacts">جاري التحميل...</div>
 </div>
 </div>
+
+<div id="chatScreen" class="hidden">
+<div class="top">
+<button onclick="backHome()">رجوع</button>
+<h3 id="chatTitle"></h3>
 </div>
-<div id="appStatus"></div>
+<div id="messages"></div>
+<div class="send">
+<input id="messageInput" placeholder="اكتبي رسالتك...">
+<button onclick="sendMessage()">إرسال</button>
+</div>
 </div>
 </div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
 import {
-getAuth,createUserWithEmailAndPassword,
-signInWithEmailAndPassword,onAuthStateChanged,signOut
+ getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,updateProfile,
+ RecaptchaVerifier,linkWithPhoneNumber
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-
 import {
-getFirestore,doc,getDoc,setDoc,runTransaction,
-collection,query,where,onSnapshot,addDoc,
-orderBy,serverTimestamp,updateDoc
+ getFirestore,doc,setDoc,getDoc,collection,query,where,
+ getDocs,addDoc,onSnapshot,orderBy,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyDpIt4EARG_gg0uVcSI02cxj-MEJJ0oVjM",
-authDomain:"mariam-chat-85569.firebaseapp.com",
-projectId:"mariam-chat-85569",
-storageBucket:"mariam-chat-85569.firebasestorage.app",
-messagingSenderId:"560183726213",
-appId:"1:560183726213:web:ab8b929dd6a3c60c5d99ec"
+ apiKey:"AIzaSyDpIt4EARG_gg0uVcSI02cxj-MEJJ0oVjM",
+ authDomain:"mariam-chat-85569.firebaseapp.com",
+ projectId:"mariam-chat-85569",
+ storageBucket:"mariam-chat-85569.firebasestorage.app",
+ messagingSenderId:"560183726213",
+ appId:"1:560183726213:web:ab8b929dd6a3c60c5d99ec"
 };
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-
 const $=id=>document.getElementById(id);
-let loginMode=false;
-let me=null;
-let activeChat=null;
-let stopContacts=null;
-let stopMessages=null;
 
-function showError(e){
-const map={
-"auth/email-already-in-use":"البريد مستخدم بالفعل",
-"auth/invalid-email":"البريد غير صحيح",
-"auth/weak-password":"كلمة المرور ضعيفة",
-"auth/invalid-credential":"بيانات الدخول غير صحيحة",
-"permission-denied":"خطأ في صلاحيات قاعدة البيانات"
-};
-$("status").textContent=map[e.code]||e.message;
-}
+let me=null,activeChat=null,stopContacts=null,stopMessages=null;
+let confirmation=null,verifier=null;
 
-$("switchBtn").onclick=()=>{
-loginMode=!loginMode;
-$("registerFields").style.display=loginMode?"none":"block";
-$("authBtn").textContent=loginMode?"تسجيل الدخول":"إنشاء حساب";
-$("switchBtn").textContent=loginMode?"إنشاء حساب جديد":"عندي حساب؟ تسجيل الدخول";
-$("status").textContent="";
-};
+function status(id,msg){$(id).textContent=msg}
 
-$("authBtn").onclick=async()=>{
-const email=$("email").value.trim().toLowerCase();
-const password=$("password").value;
-if(!email||!password){$("status").textContent="اكتبي الإيميل وكلمة المرور";return}
-if(password.length<6){$("status").textContent="كلمة المرور 6 أحرف على الأقل";return}
-$("authBtn").disabled=true;
-try{
-if(loginMode){
-await signInWithEmailAndPassword(auth,email,password);
-}else{
-const name=$("displayName").value.trim();
-const username=$("username").value.trim().toLowerCase();
-if(!name||!/^[a-z0-9_]{3,20}$/.test(username)){
-throw new Error("اكتبي الاسم واسم مستخدم إنجليزي من 3 إلى 20 حرفًا");
-}
-const credential=await createUserWithEmailAndPassword(auth,email,password);
-try{
-await runTransaction(db,async tx=>{
-const ref=doc(db,"usernames",username);
-const old=await tx.get(ref);
-if(old.exists())throw new Error("اسم المستخدم محجوز");
-tx.set(ref,{uid:credential.user.uid});
-tx.set(doc(db,"users",credential.user.uid),{
-displayName:name,username:username
-});
-});
-}catch(e){
-await signOut(auth);
-throw e;
-}
-}
-}catch(e){showError(e)}
-finally{$("authBtn").disabled=false}
+window.register=async()=>{
+ try{
+  const name=$("regName").value.trim();
+  const username=$("regUser").value.trim().toLowerCase();
+  const email=$("regEmail").value.trim();
+  const pass=$("regPass").value;
+  if(!name||!username||!email||pass.length<6)throw Error("راجعي البيانات وكلمة المرور 6 أحرف على الأقل");
+  const old=await getDoc(doc(db,"usernames",username));
+  if(old.exists())throw Error("اسم المستخدم مستخدم بالفعل");
+  const result=await createUserWithEmailAndPassword(auth,email,pass);
+  await updateProfile(result.user,{displayName:name});
+  await setDoc(doc(db,"usernames",username),{uid:result.user.uid});
+  await setDoc(doc(db,"users",result.user.uid),{
+   displayName:name,username:username
+  });
+  status("authStatus","تم إنشاء الحساب 💜");
+ }catch(e){status("authStatus",e.message)}
 };
 
-onAuthStateChanged(auth,async user=>{
-me=user;
-if(user){
-$("auth").style.display="none";
-$("app").style.display="block";
-try{
-const profile=await getDoc(doc(db,"users",user.uid));
-if(!profile.exists())throw new Error("ملف الحساب غير موجود");
-$("welcome").textContent="أهلاً "+profile.data().displayName+" 💜";
-loadContacts();
-}catch(e){$("appStatus").textContent=e.message}
-}else{
-$("auth").style.display="block";
-$("app").style.display="none";
-if(stopContacts)stopContacts();
-if(stopMessages)stopMessages();
-activeChat=null;
-}
-});
-
-$("logout").onclick=()=>signOut(auth);
-
-$("searchBtn").onclick=async()=>{
-const username=$("search").value.trim().toLowerCase();
-$("results").textContent="جاري البحث...";
-if(!username)return;
-try{
-const found=await getDoc(doc(db,"usernames",username));
-if(!found.exists()){ $("results").textContent="لم يتم العثور على الشخص";return}
-const uid=found.data().uid;
-if(uid===me.uid){$("results").textContent="هذا حسابك";return}
-const p=await getDoc(doc(db,"users",uid));
-if(!p.exists()){ $("results").textContent="الحساب غير موجود";return}
-$("results").innerHTML="";
-const el=document.createElement("div");
-el.className="person";
-el.textContent="👤 "+p.data().displayName+" (@"+p.data().username+")";
-el.onclick=()=>openChat(uid,p.data().displayName);
-$("results").appendChild(el);
-}catch(e){$("results").textContent=e.message}
+window.login=async()=>{
+ try{
+  await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPass").value);
+ }catch(e){status("authStatus",e.message)}
 };
 
-async function openChat(otherUid,otherName){
-try{
-const members=[me.uid,otherUid].sort();
-const id=members.join("__");
-const ref=doc(db,"chats",id);
-const snap=await getDoc(ref);
-if(!snap.exists()){
-const my=await getDoc(doc(db,"users",me.uid));
-await setDoc(ref,{
-members,
-memberNames:{
-[me.uid]:my.data().displayName,
-[otherUid]:otherName
-},
-lastMessage:"",
-updatedAt:serverTimestamp()
+window.logout=()=>signOut(auth);
+
+onAuthStateChanged(auth,user=>{
+ me=user;
+ $("authScreen").classList.toggle("hidden",!!user);
+ $("app").classList.toggle("hidden",!user);
+ if(user){
+  $("myName").textContent=user.displayName||"";
+  backHome();
+  loadContacts();
+ }else{
+  if(stopContacts)stopContacts();
+  if(stopMessages)stopMessages();
+ }
 });
-}
-activeChat=id;
-$("chatTitle").textContent="💬 "+otherName;
-$("messageText").disabled=false;
-$("sendBtn").disabled=false;
-listenMessages(id);
-}catch(e){$("appStatus").textContent=e.message}
-}
+
+window.showPhone=()=>{
+ $("phoneBox").classList.toggle("hidden");
+};
+
+window.sendPhoneCode=async()=>{
+ try{
+  if(!me)throw Error("سجلي الدخول أولاً");
+  let phone=$("phoneNumber").value.trim();
+  if(/^01\d{9}$/.test(phone))phone="+20"+phone.substring(1);
+  if(!/^\+201\d{9}$/.test(phone))throw Error("اكتبي رقم مصري صحيح بصيغة +201xxxxxxxxx");
+  if(!verifier){
+   verifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
+   await verifier.render();
+  }
+  confirmation=await linkWithPhoneNumber(me,phone,verifier);
+  $("codeBox").classList.remove("hidden");
+  status("phoneStatus","تم إرسال الكود إلى موبايلك");
+ }catch(e){status("phoneStatus",e.message)}
+};
+
+window.verifyPhoneCode=async()=>{
+ try{
+  if(!confirmation)throw Error("اطلبي إرسال الكود أولاً");
+  await confirmation.confirm($("smsCode").value.trim());
+  status("phoneStatus","تم تأكيد رقمك بنجاح 💜");
+ }catch(e){status("phoneStatus","الكود غير صحيح أو انتهت صلاحيته")}
+};
+
+window.searchContact=async()=>{
+ const username=$("searchUser").value.trim().toLowerCase();
+ const result=$("searchResult");
+ result.innerHTML="جاري البحث...";
+ if(!username)return;
+ try{
+  const u=await getDoc(doc(db,"usernames",username));
+  if(!u.exists()){result.textContent="لم يتم العثور على المستخدم";return}
+  if(u.data().uid===me.uid){result.textContent="ده حسابك";return}
+  const user=await getDoc(doc(db,"users",u.data().uid));
+  if(!user.exists()){result.textContent="الحساب غير متاح";return}
+  const b=document.createElement("button");
+  b.textContent="بدء محادثة مع "+user.data().displayName;
+  b.onclick=()=>openChat(u.data().uid,user.data().displayName);
+  result.replaceChildren(b);
+ }catch(e){result.textContent=e.message}
+};
 
 function loadContacts(){
-if(stopContacts)stopContacts();
-const q=query(collection(db,"chats"),where("members","array-contains",me.uid));
-stopContacts=onSnapshot(q,snap=>{
-$("contacts").innerHTML="";
-snap.forEach(item=>{
-const d=item.data();
-const other=d.members.find(x=>x!==me.uid);
-const el=document.createElement("div");
-el.className="person";
-el.textContent="💬 "+(d.memberNames?.[other]||"مستخدم");
-el.onclick=()=>openChat(other,d.memberNames?.[other]||"مستخدم");
-$("contacts").appendChild(el);
-});
-if(snap.empty)$("contacts").textContent="لا توجد محادثات بعد";
-},e=>$("appStatus").textContent=e.message);
+ if(stopContacts)stopContacts();
+ const q=query(collection(db,"chats"),where("members","array-contains",me.uid));
+ stopContacts=onSnapshot(q,snap=>{
+  const area=$("contacts");area.innerHTML="";
+  if(snap.empty){area.textContent="لسه مفيش محادثات";return}
+  snap.forEach(item=>{
+   const d=item.data();
+   const other=d.members.find(x=>x!==me.uid);
+   const name=d.memberNames?.[other]||"محادثة";
+   const div=document.createElement("div");
+   div.className="contact";
+   div.textContent="💬 "+name+" — "+(d.lastMessage||"ابدئي المحادثة");
+   div.onclick=()=>openChat(other,name);
+   area.appendChild(div);
+  });
+ });
 }
 
-function listenMessages(id){
-if(stopMessages)stopMessages();
-const q=query(collection(db,"chats",id,"messages"),orderBy("createdAt","asc"));
-stopMessages=onSnapshot(q,snap=>{
-$("messages").innerHTML="";
-snap.forEach(item=>{
-const d=item.data();
-const el=document.createElement("div");
-el.className="bubble"+(d.senderId===me.uid?" mine":"");
-el.textContent=d.text;
-$("messages").appendChild(el);
-});
-$("messages").scrollTop=$("messages").scrollHeight;
-},e=>$("appStatus").textContent=e.message);
+async function openChat(otherUid,otherName){
+ $("homeScreen").classList.add("hidden");
+ $("chatScreen").classList.remove("hidden");
+ $("chatTitle").textContent=otherName;
+ activeChat=[me.uid,otherUid].sort().join("__");
+ const ref=doc(db,"chats",activeChat);
+ const snap=await getDoc(ref);
+ if(!snap.exists()){
+  const names={};
+  names[me.uid]=me.displayName||"أنا";
+  names[otherUid]=otherName;
+  await setDoc(ref,{
+   members:[me.uid,otherUid],memberNames:names,
+   lastMessage:"",updatedAt:serverTimestamp()
+  });
+ }
+ listenMessages();
 }
 
-async function sendMessage(){
-const text=$("messageText").value.trim();
-if(!text||!activeChat)return;
-$("sendBtn").disabled=true;
-try{
-await addDoc(collection(db,"chats",activeChat,"messages"),{
-senderId:me.uid,text,createdAt:serverTimestamp()
-});
-await updateDoc(doc(db,"chats",activeChat),{
-lastMessage:text,updatedAt:serverTimestamp()
-});
-$("messageText").value="";
-}catch(e){$("appStatus").textContent=e.message}
-finally{$("sendBtn").disabled=false}
+function listenMessages(){
+ if(stopMessages)stopMessages();
+ const q=query(collection(db,"chats",activeChat,"messages"),orderBy("createdAt","asc"));
+ stopMessages=onSnapshot(q,snap=>{
+  const area=$("messages");area.innerHTML="";
+  snap.forEach(item=>{
+   const d=item.data();
+   const div=document.createElement("div");
+   div.className="msg "+(d.senderId===me.uid?"mine":"");
+   div.textContent=d.text||"";
+   area.appendChild(div);
+  });
+  area.scrollTop=area.scrollHeight;
+ });
 }
 
-$("sendBtn").onclick=sendMessage;
-$("messageText").addEventListener("keydown",e=>{
-if(e.key==="Enter")sendMessage();
+window.sendMessage=async()=>{
+ const text=$("messageInput").value.trim();
+ if(!text||!activeChat)return;
+ try{
+  const ref=doc(db,"chats",activeChat);
+  await addDoc(collection(ref,"messages"),{
+   text,senderId:me.uid,createdAt:serverTimestamp()
+  });
+  await setDoc(ref,{lastMessage:text,updatedAt:serverTimestamp()},{merge:true});
+  $("messageInput").value="";
+ }catch(e){alert(e.message)}
+};
+
+$("messageInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")window.sendMessage();
 });
+
+window.backHome=()=>{
+ $("chatScreen").classList.add("hidden");
+ $("homeScreen").classList.remove("hidden");
+ activeChat=null;
+ if(stopMessages){stopMessages();stopMessages=null}
+};
 </script>
 </body>
 </html>
